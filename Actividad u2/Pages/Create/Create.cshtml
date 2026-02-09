@@ -1,0 +1,53 @@
+﻿@page
+@model CreateModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h2>Registrar Producto</h2>
+
+<form method="post">
+
+    <div>
+        <label>Nombre:</label>
+        <input asp-for="Producto.Nombre" class="form-control" />
+        <span asp-validation-for="Producto.Nombre"></span>
+    </div>
+
+    <div>
+        <label>Precio:</label>
+        <input asp-for="Producto.Precio" class="form-control" />
+        <span asp-validation-for="Producto.Precio"></span>
+    </div>
+
+    <div>
+        <label>Stock:</label>
+        <input asp-for="Producto.Stock" class="form-control" />
+    </div>
+
+    <div>
+        <label>Categoría:</label>
+        <select asp-for="Producto.CategoriaId"
+                asp-items="Model.ListaCategorias"
+                class="form-control">
+            <option value="">-- Seleccionar --</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Proveedor:</label>
+        <select asp-for="Producto.ProveedorId"
+                asp-items="Model.ListaProveedores"
+                class="form-control">
+            <option value="">-- Seleccionar --</option>
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-page="Index" class="btn btn-secondary">Volver</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
